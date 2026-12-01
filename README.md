@@ -4,13 +4,6 @@ meowse is an independent Windows desktop pet made for fun. It animates a small c
 
 ![Looping preview of the meowse desktop cat](media/meowse.gif)
 
-<details>
-<summary>Screenshot</summary>
-
-![meowse desktop cat with its keyboard and mouse](media/meowse.png)
-
-</details>
-
 [Watch the demo (MP4)](media/meowse.mp4?raw=true) · [Download meowse.exe](https://github.com/smilingjack17/meowse/releases/latest/download/meowse.exe)
 
 ## Run on Windows
