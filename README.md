@@ -28,11 +28,3 @@ meowse is a hobby project provided as-is. The Windows executable is unsigned. Do
 ## Build from source
 
 Run `.\build-meowse.ps1 -Test` in PowerShell on Windows x64. The binary is written to `work\meowse.exe`.
-
-## Türkçe
-
-meowse, eğlence için yapılmış bağımsız bir Windows masaüstü kedisidir. Klavye ve fare hareketlerinize tepki verir. Sağ tık menüsünden dili, boyutu ve giriş takibini değiştirebilirsiniz.
-
-meowse bir tuş kaydedici (keylogger) değildir. Animasyon için Windows Raw Input üzerinden geçici tuş, fare düğmesi ve hareket durumunu bellekte tutar. Yazdığınız metni oluşturmaz, giriş geçmişi kaydetmez ve bu verileri göndermez. Ağ bağlantısı ve telemetri kullanmaz. Dil tercihi ve seçtiğiniz isteğe bağlı kedi görseli yerel olarak saklanır.
-
-**Giriş takibini duraklat** seçeneği klavye ve fare dinlemesini kapatıp geçici giriş durumunu temizler. Windows uygulaması imzasızdır ve olduğu gibi sunulur. İndirme ve kullanım sorumluluğu kullanıcıya aittir.

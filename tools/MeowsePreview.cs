@@ -57,7 +57,7 @@ namespace Meowse
             view.Measure(sceneSize);
             view.Arrange(new Rect(sceneSize));
 
-            var matte = MeowsePaint.Gradient(0xFFF9F0E9, 0xFFF4E9EE, 0xFFEBDFEE, 112);
+            var matte = args.Length > 1 && args[1] == "--transparent" ? null : MeowsePaint.Gradient(0xFFF9F0E9, 0xFFF4E9EE, 0xFFEBDFEE, 112);
             var box = new Rect(sceneSize);
             var composed = new DrawingVisual();
             int width = (int)sceneSize.Width, height = (int)sceneSize.Height;
@@ -83,7 +83,7 @@ namespace Meowse
                 subject.Render(view);
                 using (DrawingContext draw = composed.RenderOpen())
                 {
-                    draw.DrawRectangle(matte, null, box);
+                    if (matte != null) draw.DrawRectangle(matte, null, box);
                     draw.DrawImage(subject, box);
                     if (showCursor)
                     {

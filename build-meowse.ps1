@@ -2,7 +2,8 @@ param(
     [string]$OutputPath = (Join-Path $PSScriptRoot 'work\meowse.exe'),
     [switch]$Test,
     [string]$PreviewPath,
-    [string]$FramesPath
+    [string]$FramesPath,
+    [switch]$TransparentFrames
 )
 
 $ErrorActionPreference = 'Stop'
@@ -39,7 +40,9 @@ if ($FramesPath) {
     $previewSource = Join-Path $PSScriptRoot 'tools\MeowsePreview.cs'
     & $compiler @options @references '/target:exe' '/main:Meowse.MeowsePreview' "/out:$previewOutput" @sources $previewSource
     if ($LASTEXITCODE -ne 0) { throw "Preview compilation failed ($LASTEXITCODE)." }
-    & $previewOutput $FramesPath
+    $previewArguments = @($FramesPath)
+    if ($TransparentFrames) { $previewArguments += '--transparent' }
+    & $previewOutput @previewArguments
     if ($LASTEXITCODE -ne 0) { throw "Preview export failed ($LASTEXITCODE)." }
 }
 
